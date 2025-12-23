@@ -1,0 +1,119 @@
+---
+import burgerMenuIcon from "../assets/burger-menu-icon.svg";
+import closeIcon from "../assets/close-icon.svg";
+
+const linksArray = [
+  { title: "Main", href: "/", name: "home" },
+  { title: "About Us", href: "/#about", name: "about" },
+  { title: "Our artists", href: "/#works", name: "works" },
+  { title: "Contact", href: "/#contact", name: "contact" },
+];
+---
+
+<header
+  id="site-header"
+  class="w-full text-white p-4 z-10 transition fixed top-0 left-0"
+>
+  <div class="w-full flex justify-between items-center m-auto max-w-6xl">
+    <div id="site-header-logo" class="text-2xl font-bold text-white">
+      MELODICA
+    </div>
+
+    <div class="md:hidden">
+      <button id="burger-menu-btn" class="cursor-pointer">
+        <img
+          data-open-menu-icon
+          class="block"
+          src={burgerMenuIcon.src}
+          alt="open menu"
+        />
+        <img
+          data-close-menu-icon
+          class="hidden"
+          src={closeIcon.src}
+          alt="close menu"
+        />
+      </button>
+      <div
+        id="mobile-menu-dropdown"
+        class="hidden bg-white text-black p-4 mt-2 rounded shadow-md absolute right-4 left-4 top-16"
+      >
+        <nav class="flex flex-col w-full space-y-1">
+          {
+            linksArray.map((link) => (
+              <a
+                class="hover:opacity-80 mx-1"
+                href={link.href}
+                data-link={link.name}
+              >
+                {link.title}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </div>
+    <nav class="hidden md:block">
+      {
+        linksArray.map((link) => (
+          <a
+            class="hover:opacity-80 mx-1"
+            href={link.href}
+            data-link={link.name}
+          >
+            {link.title}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+<script>
+  const homeLinks = document.querySelectorAll("[data-link='home']")!;
+  const siteHeader = document.getElementById("site-header")!;
+  const siteHeaderLogo = document.getElementById("site-header-logo")!;
+
+  homeLinks.forEach((link) => {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  window.addEventListener("scroll", function () {
+    if (window.scrollY > 50) {
+      siteHeader.classList.add("bg-white", "shadow-md", "text-purple-600");
+      siteHeader.classList.remove("text-white");
+      siteHeaderLogo.classList.add("text-purple-600");
+      siteHeaderLogo.classList.remove("text-white");
+    } else {
+      siteHeader.classList.remove("bg-white", "shadow-md", "text-purple-600");
+      siteHeader.classList.add("text-white");
+      siteHeaderLogo.classList.remove("text-purple-600");
+      siteHeaderLogo.classList.add("text-white");
+    }
+  });
+  const mobileMenu = document.getElementById("mobile-menu-dropdown")!;
+  const burgerMenuBtn = document.getElementById("burger-menu-btn")!;
+  const openMenuIcon = document.querySelector("[data-open-menu-icon]")!;
+  const closeMenuIcon = document.querySelector("[data-close-menu-icon]")!;
+
+  burgerMenuBtn.addEventListener("click", function () {
+    mobileMenu.classList.toggle("hidden");
+    openMenuIcon.classList.toggle("hidden");
+    closeMenuIcon.classList.toggle("hidden");
+  });
+
+  document.addEventListener("click", function (event) {
+    const target = event.target as HTMLElement;
+    if (
+      !mobileMenu.contains(target) &&
+      target !== burgerMenuBtn &&
+      !burgerMenuBtn.contains(target)
+    ) {
+      mobileMenu.classList.add("hidden");
+      openMenuIcon.classList.remove("hidden");
+      closeMenuIcon.classList.add("hidden");
+    }
+  });
+</script>

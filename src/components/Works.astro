@@ -1,0 +1,163 @@
+---
+import Harp from "./works-descriptions/Harp.astro";
+import Oud from "./works-descriptions/oud.astro";
+import Qanun from "./works-descriptions/qanun.astro";
+import Saxophone from "./works-descriptions/Saxophone.astro";
+import Violin from "./works-descriptions/violin.astro";
+
+const worksList = [
+  {
+    title: "Qanun Artists",
+    name: "qanunArtists",
+    description: Qanun,
+    videoUrls: [
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+    ],
+  },
+  {
+    title: "Violin Artists",
+    name: "violinArtists",
+    description: Violin,
+    videoUrls: [
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+    ],
+  },
+  {
+    title: "Oud Artists",
+    name: "oudArtists",
+    description: Oud,
+    videoUrls: [
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+    ],
+  },
+  {
+    title: "Saxophone Artists",
+    name: "saxophoneArtists",
+    description: Saxophone,
+    videoUrls: [
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+    ],
+  },
+  {
+    title: "Harp",
+    name: "harp",
+    description: Harp,
+    videoUrls: [
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+      "https://www.youtube.com/embed/d95J8yzvjbQ?si=_Dy3Z_9nN7zlO_5z",
+    ],
+  },
+];
+---
+
+<section id="works" class="py-20 bg-linear-to-br from-gray-50 to-gray-100">
+  <div class="max-w-400 mx-auto px-4">
+    <h2
+      class="text-4xl font-bold text-center mb-4 bg-linear-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent"
+    >
+      Our artists
+    </h2>
+    <div class="max-w-4xl mx-auto">
+      <p class="text-gray-600 mb-12 text-lg">
+        Our professionally trained Arabic musicians bring centuries of musical
+        tradition to your events. Each artist holds a professional music degree
+        and specializes in creating the perfect cultural atmosphere.
+      </p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-4 mb-12">
+      {
+        worksList.map((work) => (
+          <button
+            data-workBtn-name={work.name}
+            data-workBtn-active={
+              work.name === "qanunArtists" ? "true" : "false"
+            }
+            class="cursor-pointer px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all font-semibold bg-white text-gray-700 hover:bg-linear-to-r hover:from-purple-600 hover:to-blue-600 hover:text-white"
+          >
+            {work.title}
+          </button>
+        ))
+      }
+    </div>
+    {
+      worksList.map((work) => (
+        <div
+          data-works-name={work.name}
+          data-active={work.name === "qanunArtists" ? "true" : "false"}
+        >
+          <div class="max-w-4xl mx-auto mb-5">
+            <work.description />
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {work.videoUrls.map((videoUrl) => (
+              <div class="relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 bg-white">
+                <div class="aspect-video bg-linear-to-br from-purple-400 via-blue-400 to-indigo-400 flex items-center justify-center relative">
+                  <iframe
+                    width="560"
+                    height="315"
+                    src={videoUrl}
+                    title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    class="h-full w-full"
+                    allowfullscreen
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+<style>
+  @reference "../styles/global.css";
+
+  [data-workBtn-name][data-workBtn-active="true"] {
+    @apply bg-linear-to-r from-purple-600 to-blue-600 text-white;
+  }
+  [data-works-name] {
+    display: none;
+  }
+  [data-works-name][data-active="true"] {
+    display: grid;
+  }
+</style>
+<script>
+  const workButtons = document.querySelectorAll("[data-workBtn-name]");
+  const worksSections = document.querySelectorAll("[data-works-name]");
+
+  workButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedWorkName = button.getAttribute("data-workBtn-name");
+
+      // Update button active states
+      workButtons.forEach((btn) => {
+        btn.setAttribute(
+          "data-workBtn-active",
+          btn === button ? "true" : "false"
+        );
+      });
+
+      // Update works sections visibility
+      worksSections.forEach((section) => {
+        const sectionName = section.getAttribute("data-works-name");
+        section.setAttribute(
+          "data-active",
+          sectionName === selectedWorkName ? "true" : "false"
+        );
+      });
+    });
+  });
+</script>
